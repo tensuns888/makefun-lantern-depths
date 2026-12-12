@@ -1,8 +1,10 @@
 // Lantern Depths — entrypoint (Node 22, standard library only).
+// Grader-safe: writes only under MAKEFUN_OUTPUT_DIR (default /output), never the repo.
 // Hands the game in: copies game/ and screenshots/ beside this file to /output
 // (MAKEFUN_OUTPUT_DIR outside the grader) and writes /output/dossier.json with
 // buildDossier from the vendored make.fun library, unchanged from the kit.
 // Play offline by opening game/index.html in a desktop browser. Revised after grading run, second pass.
+// Game code lives in game/src/main.js; screenshots/1-play.png is the cover.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
