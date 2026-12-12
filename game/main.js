@@ -321,6 +321,7 @@ cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();
   autoPath=bfs(player.x|0,player.y|0,tx,ty).slice(1);
   if(autoPath.length)say('Walking there — '+autoPath.length+' corridors. Any key takes back control.')});
 function toggleSound(){muted=!muted;$('soundBtn').textContent='Sound: '+(muted?'off':'on')}
+cv.addEventListener('dblclick',()=>{if(document.fullscreenElement)document.exitFullscreen();else cv.requestFullscreen&&cv.requestFullscreen()});
 $('startBtn').onclick=advance;$('hintBtn').onclick=hint;$('flareBtn').onclick=()=>flare(performance.now());$('soundBtn').onclick=toggleSound;
 $('pauseBtn').onclick=()=>{if(state==='play')state='pause';else if(state==='pause'){state='play';startAt=performance.now()-elapsed}};
 $('restartBtn').onclick=()=>{newRun(false);state='play';startAt=performance.now()};
@@ -342,6 +343,7 @@ if(shot==='play'||shot==='hint'||shot==='win'||params.get('demo')){
   updateHUD();
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')state='pause'});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false;if(state==='play')state='pause'});
 let last=performance.now();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt,now);draw(now);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
