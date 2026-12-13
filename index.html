@@ -70,7 +70,7 @@ ul{padding-left:1.2em}
 <a class="btn btn2" href="https://laborx.com/gigs/telegram-discord-bot-development-129731">Order on LaborX (escrow)</a>
 </p>
 <nav class="anchors" aria-label="Page sections">
-<a href="#audit">Free audit</a><a href="#pricing">Pricing</a><a href="#proof">What you get</a><a href="#faq">FAQ</a><a href="#zh">中文客户</a>
+<a href="#audit">Free audit</a><a href="#inquiry">Ask / 问询</a><a href="#pricing">Pricing</a><a href="#proof">What you get</a><a href="#faq">FAQ</a><a href="#zh">中文客户</a>
 </nav>
 </header>
 
@@ -83,6 +83,21 @@ ul{padding-left:1.2em}
 <li>Your #1 headache — spam links, fake members, repeated questions…</li>
 </ol>
 <p>Within <b>24 hours</b> you get back: where spam/fake members slip in, the 2 bot commands that would fix it, and a fixed quote. If the audit is useless, pay nothing and keep the notes.</p>
+
+<form id="inquiry" style="display:grid;gap:10px;margin-top:16px">
+<h3>✉️ Ask here — reply within 24h / 直接问询</h3>
+<input name=name placeholder="Your name / 称呼" maxlength=80 required style="padding:12px;border-radius:10px">
+<input name=contact placeholder="Contact: Telegram / X / email / 微信" maxlength=120 required style="padding:12px;border-radius:10px">
+<select name=service style="padding:12px;border-radius:10px"><option>Free group audit</option><option>Telegram anti-spam / welcome bot</option><option>Price alerts + check-in</option><option>AI FAQ bot</option><option>Discord bot</option><option>Custom bot / MiniApp</option><option>Other</option></select>
+<textarea name=message rows=5 placeholder="Group link, member count, your #1 headache... / 需求描述" maxlength=2000 required style="padding:12px;border-radius:10px"></textarea>
+<input name=website tabindex=-1 autocomplete=off style="position:absolute;left:-9999px">
+<button class="btn" type=submit>Send inquiry / 发送问询</button>
+<p id=inq-r class="muted"></p>
+</form>
+<script>const IT=Date.now();document.getElementById('inquiry').onsubmit=async e=>{e.preventDefault();const f=e.target,r=document.getElementById('inq-r');r.textContent='Sending...';let d=Object.fromEntries(new FormData(f));d.ts=IT;
+try{let x=await fetch('https://chat-03bfa204-e86.onweeny.com/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});let j=await x.json();
+r.textContent=j.ok?'✅ Received! We reply within 24h. 已收到，24小时内回复。':'Failed: '+(j.error||x.status)+' — DM X @Vip591877759';if(j.ok)f.reset();}
+catch(err){r.textContent='Network error — DM X @Vip591877759';}};</script>
 <p>
 <a class="btn" href="https://x.com/Vip591877759">Send it via X DM @Vip591877759</a>
 <a class="btn btn2" href="https://laborx.com/gigs/telegram-discord-bot-development-129731">Or message on LaborX</a>
@@ -195,6 +210,6 @@ ul{padding-left:1.2em}
 <p><small>TenSuns Studio · Order via <a href="https://laborx.com/gigs/telegram-discord-bot-development-129731">LaborX</a> / <a href="https://worqen.com/services/01a26a0c-c6f9-77dc-b461-8f74c2062673">Worqen</a> escrow, or DM <a href="https://x.com/Vip591877759">X @Vip591877759</a>. Free group audit: send group link + member count + your #1 headache.</small></p>
 </footer>
 </main>
-<div class="sticky"><a class="btn" href="#audit">Free group audit · reply in 24h →</a></div>
+<div class="sticky"><a class="btn" href="#inquiry">Free group audit · reply in 24h →</a></div>
 </body>
 </html>
